@@ -1,0 +1,846 @@
+<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'><title>G’wan – Demo (Single File)</title><style>
+html, body { margin:0; padding:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:#0b0d10; color:#f6f7f9; }
+.container { max-width: 420px; margin: 0 auto; min-height: 100vh; display:flex; flex-direction:column; }
+.header { padding: 16px; display:flex; align-items:center; justify-content:space-between; border-bottom: 1px solid #1c2128; background:#0f1216; position:sticky; top:0; }
+.header h1 { font-size: 18px; margin:0; letter-spacing:0.3px; }
+.badge { padding:4px 8px; border:1px solid #2a313a; border-radius:999px; font-size:12px; }
+.content { padding: 16px; flex:1; }
+.card { background:#12161b; border:1px solid #1f2630; border-radius: 16px; padding: 16px; margin-bottom:12px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+.btn { display:inline-block; padding:12px 16px; border-radius:12px; border:1px solid #2a313a; text-decoration:none; color:#f6f7f9; margin:6px 4px 0 0; }
+.btn.primary { background:#10b981; border-color:#10b981; color:#00150f; font-weight:700; }
+.btn.ocean { background:#0ea5e9; border-color:#0ea5e9; color:#001018; font-weight:700; }
+.btn.ghost { background:transparent; }
+.navbar { display:flex; justify-content:space-around; padding:10px; border-top:1px solid #1c2128; background:#0f1216; position:sticky; bottom:0; }
+.navbar a { text-decoration:none; color:#9fb3c8; font-size:12px; }
+.title { font-size:20px; margin:0 0 8px 0; }
+.subtitle { color:#9fb3c8; margin:0 0 12px 0; font-size:14px; }
+.list { list-style:none; padding:0; margin:0; }
+.list li { padding:12px 8px; border-bottom:1px solid #1c2128; display:flex; justify-content:space-between; align-items:center; }
+.kpi { display:flex; gap:12px; }
+.kpi .pill { background:#0a1720; border:1px solid #113043; padding:8px 10px; border-radius:12px; font-size:12px; }
+.input { display:flex; gap:8px; flex-wrap:wrap; }
+.input input, .input textarea { flex:1; padding:12px; border-radius:12px; border:1px solid #27303a; background:#0a0e12; color:#eaf2fa; }
+.ribbon { font-size:11px; color:#9fb3c8; text-transform:uppercase; letter-spacing:0.12em; }
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.small { font-size:12px; color:#9fb3c8; }
+.center { text-align:center; }
+.progress { height:8px; background:#121820; border-radius:8px; overflow:hidden; border:1px solid #1f2630; }
+.progress > div { height:100%; width:60%; background:#22d3ee; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 72px; background:#0f1216; color:#f6f7f9; padding:10px 14px; border:1px solid #1f2630; border-radius:12px; display:none; }
+.show { display:block; }
+.logo { font-weight:800; color:#10b981; letter-spacing:0.5px; }
+.hidden { display:none; }
+</style></head><body>
+<section id="onboarding" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">You know you want to.</h2>
+    <p class="subtitle">Find pubs, rate pints, climb leaderboards, and drive safe.</p>
+    <a class="btn primary" href="#feed">Get Started</a>
+    <a class="btn ghost" href="#checkin">Quick Check-in</a>
+</div>
+<div class="card">
+    <span class="ribbon">Highlights</span>
+    <div class="kpi">
+        <div class="pill">⭐ Pub Cards</div>
+        <div class="pill">🥇 Achievements</div>
+        <div class="pill">🧮 DD Calculator</div>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="feed" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">The Afters</h2>
+    <p class="subtitle">Friends’ check-ins and ratings near you</p>
+    <div class="input">
+        <input placeholder="Search pubs, pints, pals…">
+        <a class="btn ocean" href="#new_post">Post</a>
+        <a class="btn" href="#camera">Add photo</a>
+    </div>
+</div>
+<div class="card">
+    <strong>Aoife @ The Long Hall</strong>
+    <p class="small">Guinness • 4.4 ★ • “Creamy as a cloud.”</p>
+    <div class="grid">
+        <a class="btn" href="#pub_card">View Pub Card</a>
+        <a class="btn" href="#ratings">See Ratings</a>
+    </div>
+</div>
+<div class="card">
+    <strong>Cian checked in @ Kehoes</strong>
+    <p class="small">Smithwick’s • 3.8 ★ • “Solid session.”</p>
+    <div class="grid">
+        <a class="btn primary" href="#checkin">Rate Yours</a>
+        <a class="btn" href="#post_detail">Open Post</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="new_post" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">New Post</h2>
+    <p class="subtitle">Share a check-in with photo</p>
+    <div class="input">
+        <input placeholder="Pub (e.g., The Long Hall)">
+        <input placeholder="Drink (e.g., Guinness)">
+        <textarea rows="3" placeholder="Say something…"></textarea>
+    </div>
+    <div class="grid">
+        <a class="btn" href="#camera">Add Photo</a>
+        <a class="btn primary" href="#post_published" onclick="toast('Posted');">Publish</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="post_published" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Post Published</h2>
+    <p class="subtitle">Shared to The Afters.</p>
+    <a class="btn primary" href="#feed">Back to Feed</a>
+    <a class="btn ghost" href="#post_detail">View Post</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="post_detail" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">You @ Kehoes</h2>
+    <p class="small">Guinness • 4.2 ★ • “Lovely drop.”</p>
+    <div class="grid">
+        <a class="btn ocean" href="#like_done" onclick="toast('Liked');">Like</a>
+        <a class="btn" href="#feed">Back</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="like_done" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Liked</h2>
+    <p class="subtitle">Engagement saved.</p>
+    <a class="btn primary" href="#feed">Back to Feed</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="ratings" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">The Match Report</h2>
+    <p class="subtitle">Your latest pint ratings</p>
+    <ul class="list">
+        <li><span>Guinness @ Grogan’s</span><span>4.5 ★</span></li>
+        <li><span>Heineken @ O’Donoghue’s</span><span>3.7 ★</span></li>
+        <li><span>Murphy’s @ Mutton Lane</span><span>4.2 ★</span></li>
+    </ul>
+    <div class="grid">
+        <a class="btn primary" href="#checkin">New Rating</a>
+        <a class="btn" href="#achievements">Achievements</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">• Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="profile" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Your Gaff</h2>
+    <p class="subtitle">Private profile • customise your vibe</p>
+    <div class="grid">
+        <div class="card">
+            <div class="ribbon">Guinness Guru</div>
+            <h3>Silver • 25 pubs</h3>
+            <div class="progress"><div style="width:60%"></div></div>
+            <p class="small">Next: Gold at 50</p>
+        </div>
+        <div class="card">
+            <div class="ribbon">Session Analyst</div>
+            <h3>Rare Silver</h3>
+            <p class="small">Rating streak: 7 days</p>
+        </div>
+    </div>
+    <div class="grid">
+        <a class="btn" href="#settings">⋯ Menu</a>
+        <a class="btn" href="#privacy">Privacy</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="leaderboard" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Mini-League</h2>
+    <p class="subtitle">Friends-only ranking (this season)</p>
+    <ul class="list">
+        <li><span>1. Aoife</span><span>1,240 pts</span></li>
+        <li><span>2. You</span><span>1,105 pts</span></li>
+        <li><span>3. Cian</span><span>970 pts</span></li>
+    </ul>
+    <div class="grid">
+        <a class="btn primary" href="#create_league">Create League</a>
+        <a class="btn" href="#invite">Invite Friends</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">• Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="challenges" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Autumn Season</h2>
+    <p class="subtitle">Unlock limited-time badges</p>
+    <div class="grid">
+        <div class="card"><div class="ribbon">Badge</div><h3>City Crawl</h3><p class="small">Visit 5 new pubs</p></div>
+        <div class="card"><div class="ribbon">Badge</div><h3>Photo Pro</h3><p class="small">Add photos to 10 check-ins</p></div>
+    </div>
+    <a class="btn" href="#achievements">All Achievements</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">• Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="checkin" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Check-in</h2>
+    <p class="subtitle">The Long Hall • Dublin 2</p>
+    <div class="input">
+        <input placeholder="Drink (e.g., Guinness)">
+    </div>
+    <p class="small">Rate your pint</p>
+    <div class="grid">
+        <a class="btn" href="#confirm">3.5 ★</a>
+        <a class="btn" href="#unlock">4.0 ★</a>
+        <a class="btn" href="#unlock">4.5 ★</a>
+        <a class="btn" href="#unlock">5.0 ★</a>
+    </div>
+    <hr>
+    <a class="btn" href="#camera">Add Photo</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="unlock" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Unlocked: City Crawl</h2>
+    <p class="subtitle">Visited 5 new pubs this season</p>
+    <a class="btn primary" href="#confirm" onclick="toast('Achievement added');">Continue</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">• Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="confirm" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Saved!</h2>
+    <p class="subtitle">Rating added to The Match Report.</p>
+    <a class="btn primary" href="#ratings">View Report</a>
+    <a class="btn ghost" href="#feed">Back to Feed</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="camera" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Add Photo</h2>
+    <p class="subtitle">Use the camera in Marvel/Canva or attach a photo.</p>
+    <a class="btn primary" href="#new_post">Done</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="pub_card" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">The Long Hall</h2>
+    <p class="subtitle">Overall 4.6 ★ • Style: Classic</p>
+    <div class="grid">
+        <div class="card"><div class="ribbon">Head</div><h3>4.8</h3></div>
+        <div class="card"><div class="ribbon">Taste</div><h3>4.6</h3></div>
+        <div class="card"><div class="ribbon">Temperature</div><h3>4.4</h3></div>
+        <div class="card"><div class="ribbon">Presentation</div><h3>4.7</h3></div>
+    </div>
+    <a class="btn" href="#checkin">Rate Here</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">• Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="achievements" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Achievements</h2>
+    <div class="grid">
+        <div class="card"><div class="ribbon">Guinness Guru</div><h3>Silver</h3><p class="small">25/50 pubs</p></div>
+        <div class="card"><div class="ribbon">Early Doors</div><h3>Bronze</h3><p class="small">5 happy-hour visits</p></div>
+        <div class="card"><div class="ribbon">Designated</div><h3>Gold</h3><p class="small">5 safe drives logged</p></div>
+        <div class="card"><div class="ribbon">Explorer</div><h3>Bronze</h3><p class="small">10 new pubs</p></div>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="settings" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Menu</h2>
+    <ul class="list">
+        <li><a class="btn" href="#privacy">Privacy</a><span></span></li>
+        <li><a class="btn" href="#calculator">Drink Driving Calculator</a><span></span></li>
+        <li><a class="btn" href="#themes">Theme & Aesthetic</a><span></span></li>
+    </ul>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="privacy" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Privacy</h2>
+    <p class="subtitle">Public • Private • Friends-only</p>
+    <div class="grid">
+        <a class="btn" href="#profile">Public</a>
+        <a class="btn" href="#profile">Private</a>
+        <a class="btn" href="#profile">Friends-only</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="themes" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Aesthetic</h2>
+    <p class="subtitle">Pick highlight & glow</p>
+    <div class="grid">
+        <div class="card"><div class="ribbon">Highlight</div><h3>Emerald</h3></div>
+        <div class="card"><div class="ribbon">Highlight</div><h3>Ocean</h3></div>
+        <div class="card"><div class="ribbon">Border Glow</div><h3>Soft</h3></div>
+        <div class="card"><div class="ribbon">Border Glow</div><h3>Neon</h3></div>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="calculator" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Safe Driving Calculator</h2>
+    <p class="subtitle">Estimate time to sober</p>
+    <div class="input">
+        <input placeholder="Pints (e.g., 3)">
+        <input placeholder="Hours since first drink">
+    </div>
+    <a class="btn primary" href="#calc_result">Calculate</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="calc_result" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Estimate: 7h 30m</h2>
+    <p class="subtitle">This is an estimate, not legal advice.</p>
+    <a class="btn primary" href="#calculator">Recalculate</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">• The Gaff</a>
+        <a href="#leaderboard">Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="create_league" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Create Mini-League</h2>
+    <div class="input">
+        <input placeholder="League name (e.g., The Lads)">
+    </div>
+    <a class="btn primary" href="#invite_select">Create & Invite</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">• Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="invite" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Invite Friends</h2>
+    <div class="input">
+        <input placeholder="Search contacts…">
+    </div>
+    <div class="grid">
+        <a class="btn primary" href="#leaderboard">Send Invites</a>
+        <a class="btn ghost" href="#leaderboard">Skip</a>
+    </div>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">• Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="invite_select" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card">
+    <h2 class="title">Select Friends</h2>
+    <ul class="list">
+        <li><span>Aoife</span><a class="btn ocean" href="#invite_sent" onclick="toast('Invited Aoife');">Invite</a></li>
+        <li><span>Cian</span><a class="btn ocean" href="#invite_sent" onclick="toast('Invited Cian');">Invite</a></li>
+        <li><span>Niamh</span><a class="btn ocean" href="#invite_sent" onclick="toast('Invited Niamh');">Invite</a></li>
+    </ul>
+    <a class="btn primary" href="#invite_sent">Send All</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">• Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<section id="invite_sent" class="page hidden">
+  <div class="container">
+    
+    <div class="header">
+        <div class="logo">G’wan</div>
+        <a class="badge" href="#onboarding">Demo flow</a>
+    </div>
+    
+    <div class="content">
+<div class="card center">
+    <h2 class="title">Invites Sent</h2>
+    <p class="subtitle">Your friends will join soon.</p>
+    <a class="btn primary" href="#leaderboard">Back to League</a>
+</div>
+</div>
+    
+    <div class="navbar">
+        <a href="#feed">Afters</a>
+        <a href="#ratings">Match Report</a>
+        <a href="#profile">The Gaff</a>
+        <a href="#leaderboard">• Leaderboards</a>
+        <a href="#challenges">Season</a>
+    </div>
+    
+  </div>
+</section>
+
+<div id="toast" class="toast">Saved</div>
+<script>
+function toast(msg){var t=document.getElementById('toast'); if(!t) return; t.textContent=msg||'Saved'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 1000);}
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  var el = document.getElementById(id || 'onboarding');
+  if(el) el.classList.remove('hidden');
+}
+window.addEventListener('hashchange', ()=>show(location.hash.slice(1)));
+show(location.hash.slice(1) || 'onboarding');
+</script>
+</body></html>
